@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'none'">
+<title>KOA · Phát lại EV-ARAG ngoại tuyến</title><style>:root {
+    color-scheme: light;
+    font: 16px/1.6 'Segoe UI', Arial, sans-serif;
+    color: #172b3d;
+    background: #f3f6f8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #163749; color: #f2fafc; border-bottom: .33rem solid #1b7a76; }
+.shell { max-width: 70rem; margin: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+.hero { padding-block: clamp(1.75rem, 6vw, 3.75rem); }
+h1, h2, h3, p { margin: 0 0 .6rem; }
+h1 { font-size: clamp(2.05rem, 5.5vw, 3.85rem); line-height: 1.05; letter-spacing: -.03em; }
+h2 { line-height: 1.2; font-size: clamp(1.4rem, 3vw, 2.15rem); }
+h3 { font-size: 1.08rem; margin-top: 1rem; }
+a, summary { color: #075957; }
+:focus-visible { outline: .2rem solid #0b6fcb; outline-offset: .25rem; }
+.skip { position: absolute; top: .6rem; left: .6rem; padding: .6rem .9rem; background: #fff; translate: 0 -130%; }
+.skip:focus { translate: none; }
+.eyebrow { font-size: .84rem; font-weight: 650; letter-spacing: .035em; }
+.hero .eyebrow { color: #c4dee7; }
+.mode { display: inline-block; margin-top: .8rem; padding: .25rem .7rem; border: 1px solid #5e979a; border-radius: .3rem; }
+.intro { margin-block: 1.25rem; }
+nav { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.4rem; }
+nav a { padding: .42rem .62rem; text-decoration: none; border: 1px solid #89a9ae; border-radius: .3rem; background: #fff; font-weight: 700; }
+nav a span { font-weight: 500; }
+nav a:hover { background: #dceeea; }
+.case { background: #fff; border: 1px solid #b5c7cf; border-radius: .65rem; margin-bottom: 1.3rem; padding: clamp(.85rem, 3.3vw, 1.65rem); scroll-margin-top: .75rem; }
+.case:target { border-color: #138078; }
+.case-head { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; align-items: start; }
+.muted { color: #4d6475; }
+.state { font: 650 .82rem/1.5 'Consolas', monospace; padding: .3rem .62rem; border-radius: .25rem; }
+.full { background: #daeee5; color: #175840; }
+.partial { background: #fcf0cc; color: #654400; }
+.abstain { background: #e8edf5; color: #344c60; }
+.technical_failure { background: #fbe6e6; color: #812820; }
+.reading { margin: .55rem 0 1rem; padding-left: .75rem; border-left: .21rem solid #1b7a76; }
+.question { margin: .65rem 0; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .6rem; margin: .85rem 0 1rem; }
+.steps div { background: #edf4f6; border-radius: .35rem; padding: .45rem .65rem; }
+dt { color: #395264; font-weight: 650; font-size: .84rem; }
+dd { margin: 0; overflow-wrap: anywhere; }
+.table-wrap { overflow-x: auto; margin-block: .85rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+table caption { text-align: left; font-weight: 700; }
+td, th { border-bottom: 1px solid #ccdbe0; padding: .35rem .65rem; vertical-align: top; }
+.evidence { list-style: none; margin: .4rem 0; padding: 0; }
+.evidence li { margin-bottom: .5rem; padding: .4rem .6rem; background: #f4f7f8; border-radius: .2rem; }
+.evidence p { margin: .15rem 0 0; color: #4d6475; }
+code, blockquote, .verbatim { overflow-wrap: anywhere; word-break: normal; }
+code { font-family: Consolas, monospace; font-size: .9em; }
+summary { cursor: pointer; font-weight: 650; }
+details { margin-top: .65rem; }
+details p { margin: .3rem 0; }
+blockquote { white-space: pre-line; margin: .4rem 0; padding-left: .65rem; border-left: .18rem solid #89a9ae; }
+.verbatim { white-space: pre-wrap; }
+</style></head>
+<body><a class="skip" href="#cases">Bỏ qua điều hướng</a>
+<header><div class="shell hero"><p class="eyebrow">Tập phát triển hỏi đáp hướng dẫn KOA</p>
+<h1>Phát lại EV-ARAG ngoại tuyến</h1>
+<p>Evidence-Verified Agentic Retrieval-Augmented Generation</p>
+<p class="mode">Chế độ phát lại · 0 yêu cầu mô hình</p>
+</div></header>
+<main class="shell" id="cases"><p class="intro">Câu hỏi được diễn ý. Trạng thái, ID bằng chứng và vị trí nguồn lấy từ dấu vết đã khóa. Nghiên cứu chưa có người thẩm định lâm sàng đủ chuyên môn. Nhãn KOA được xây dựng với hỗ trợ của AI.</p>
+<p class="intro">PRE là kiểm tra mức đủ của bằng chứng trước khi sinh. Bảng POST ghi hai trường đã lưu là <code>support</code> (căn cứ) và <code>counter</code> (phản chứng). Dấu gạch ngang biểu thị bước không có phán quyết.</p>
+<nav aria-label="Chọn ca minh họa"><a href='#Q01'>Q01 <span>Phát hành đầy đủ</span></a><a href='#Q17'>Q17 <span>Mất nội dung sau kiểm chứng</span></a><a href='#Q18'>Q18 <span>Từ chối dựa trên bằng chứng</span></a><a href='#Q11'>Q11 <span>Lỗi kỹ thuật</span></a></nav>
+
+<article id="Q01" class="case" data-case="Q01" data-disposition="FULL">
+  <div class="case-head"><div><p class="eyebrow">Q01 · Lần lặp gia cố</p>
+  <h2>Phát hành đầy đủ</h2></div>
+  <span class="state full">Đầy đủ</span></div>
+  <p class="question"><strong>Câu hỏi đã lưu, diễn ý</strong><br>Kỹ thuật chẩn đoán hình ảnh nào không phù hợp, và nên chọn kỹ thuật nào đầu tiên khi có chỉ định chụp?</p>
+  <p class="reading">Sau truy xuất bổ sung, PRE đổi nhãn của O2 từ đủ một phần sang đủ. Chính sách phát hành giữ đơn vị U1 sau POST.</p>
+  <dl class="steps">
+    <div><dt>Lập kế hoạch theo nghĩa vụ</dt><dd><code>O1</code>, <code>O2</code></dd></div>
+    <div><dt>Truy xuất bằng chứng ban đầu</dt><dd>8 đơn vị</dd></div>
+    <div><dt>PRE ban đầu</dt><dd><code>O1</code> đủ, <code>O2</code> đủ một phần</dd></div>
+    <div><dt>Truy xuất bổ sung có giới hạn</dt><dd>1 lượt, 8 ứng viên theo hạng</dd></div>
+    <div><dt>Gói bằng chứng cuối</dt><dd>8 đơn vị</dd></div>
+    <div><dt>PRE cuối</dt><dd><code>O1</code> đủ, <code>O2</code> đủ</dd></div>
+    <div><dt>Đơn vị đã phân rã</dt><dd><code>U1</code></dd></div>
+    <div><dt>Phát hành có chọn lọc</dt><dd><code>U1</code></dd></div>
+  </dl>
+  <div class='table-wrap' role='region' aria-label='Bảng phán quyết kiểm chứng' tabindex='0'><table><caption>Kiểm chứng phát biểu sau khi sinh (POST)</caption><thead><tr><th scope='col'>Đơn vị</th><th scope='col'>Decision-1</th><th scope='col'>Kiểm chứng sâu bằng Neon</th><th scope='col'>Phán quyết tổng hợp</th><th scope='col'>Phát hành</th></tr></thead><tbody><tr><th scope='row'><code>U1</code></th><td><code>supported</code><br><code>clear</code></td><td>—</td><td><code>supported</code><br><code>clear</code></td><td>Giữ</td></tr></tbody></table></div><h3>Trích dẫn đã phát hành</h3><ul class='evidence'><li><strong>ACSQHC (2024) · tr. 22</strong><div><code>acsqhc_koa_2024:atomic:unit:794b94ff79168876</code></div><p>Ngữ cảnh đơn vị mẹ <code>acsqhc_koa_2024:quality_statement:0c21cc78620b0f64</code></p></li><li><strong>ACSQHC (2024) · tr. 22</strong><div><code>acsqhc_koa_2024:quality_statement:0c21cc78620b0f64</code></div></li><li><strong>VA/DoD (2026) · tr. 23</strong><div><code>va_dod_oa_2026:clinical_recommendation:becfcfc51ba2c6f2</code></div></li></ul><details><summary>Các đơn vị trong gói bằng chứng cuối</summary><ul class='evidence'><li><strong>ACSQHC (2024) · tr. 22</strong><div><code>acsqhc_koa_2024:atomic:unit:794b94ff79168876</code></div><p>Ngữ cảnh đơn vị mẹ <code>acsqhc_koa_2024:quality_statement:0c21cc78620b0f64</code></p></li><li><strong>VA/DoD (2026) · tr. 23</strong><div><code>va_dod_oa_2026:clinical_recommendation:becfcfc51ba2c6f2</code></div></li><li><strong>ACSQHC (2024) · tr. 22</strong><div><code>acsqhc_koa_2024:quality_statement:0c21cc78620b0f64</code></div></li><li><strong>ACSQHC (2024) · tr. 26</strong><div><code>acsqhc_koa_2024:atomic:unit:c4f56c83158de8c8</code></div><p>Ngữ cảnh đơn vị mẹ <code>acsqhc_koa_2024:quality_statement:89543d5869069471</code></p></li><li><strong>ACSQHC (2024) · tr. 17</strong><div><code>acsqhc_koa_2024:quality_statement:365e900f051223b1</code></div></li><li><strong>NICE NG226 (2022) · tr. 6</strong><div><code>nice_ng226_2022:atomic:unit:070a95870b9d3727</code></div><p>Ngữ cảnh đơn vị mẹ <code>nice_ng226_2022:clinical_recommendation:616339f452745218</code></p></li><li><strong>NICE NG226 (2022) · tr. 6</strong><div><code>nice_ng226_2022:clinical_recommendation:616339f452745218</code></div></li><li><strong>NICE NG226 (2022) · tr. 15</strong><div><code>nice_ng226_2022:atomic:unit:69015f197d650796</code></div><p>Ngữ cảnh đơn vị mẹ <code>nice_ng226_2022:clinical_recommendation:6f8ff704d07456fe</code></p></li></ul></details><details><summary>Ứng viên truy xuất bổ sung theo hạng</summary><p><code>acsqhc_koa_2024:atomic:unit:c4f56c83158de8c8</code>, <code>acsqhc_koa_2024:quality_statement:365e900f051223b1</code>, <code>nice_ng226_2022:atomic:unit:070a95870b9d3727</code>, <code>nice_ng226_2022:clinical_recommendation:616339f452745218</code>, <code>nice_ng226_2022:atomic:unit:69015f197d650796</code>, <code>nice_ng226_2022:clinical_recommendation:6f8ff704d07456fe</code>, <code>acsqhc_koa_2024:atomic:unit:ed84eee3384c3164</code>, <code>acsqhc_koa_2024:atomic:unit:b21be212f8441df3</code></p></details>
+  <details><summary>Nguồn bản ghi và đối chiếu nhãn</summary>
+    <p>Lần lặp gia cố · EV-ARAG · ID <code>D1C-016cd3e19f</code></p>
+    <p>Điểm câu đúng ở lần chấm gốc <code>1</code> · Điểm theo Tham chiếu KOA hiệu chỉnh (v2) <code>1</code></p>
+    <p>SHA-256 của tệp dự đoán <code>7b5dc80e3a68fb03c0ca92a6b31eb1994df7ee8ced9ba054da0dd2b88ba9158b</code></p>
+  </details>
+</article>
+<article id="Q17" class="case" data-case="Q17" data-disposition="PARTIAL">
+  <div class="case-head"><div><p class="eyebrow">Q17 · Lần lặp gia cố</p>
+  <h2>Mất nội dung sau kiểm chứng</h2></div>
+  <span class="state partial">Một phần</span></div>
+  <p class="question"><strong>Câu hỏi đã lưu, diễn ý</strong><br>Người thoái hóa khớp háng hoặc gối nên được cung cấp thông tin và hỗ trợ tự quản lý như thế nào?</p>
+  <p class="reading">Bản nháp có đơn vị hỗ trợ cá thể hóa U1. Decision-1 báo xung đột; Neon báo không có xung đột. Quy tắc tổng hợp giữ phán quyết xung đột. Đầu ra chỉ phát hành U2 và mất phần hỗ trợ cá thể hóa.</p>
+  <dl class="steps">
+    <div><dt>Lập kế hoạch theo nghĩa vụ</dt><dd><code>O1</code>, <code>O2</code></dd></div>
+    <div><dt>Truy xuất bằng chứng ban đầu</dt><dd>8 đơn vị</dd></div>
+    <div><dt>PRE ban đầu</dt><dd><code>O1</code> đủ một phần, <code>O2</code> đủ một phần</dd></div>
+    <div><dt>Truy xuất bổ sung có giới hạn</dt><dd>1 lượt, 8 ứng viên theo hạng</dd></div>
+    <div><dt>Gói bằng chứng cuối</dt><dd>8 đơn vị</dd></div>
+    <div><dt>PRE cuối</dt><dd><code>O1</code> đủ một phần, <code>O2</code> đủ</dd></div>
+    <div><dt>Đơn vị đã phân rã</dt><dd><code>U1</code>, <code>U2</code></dd></div>
+    <div><dt>Phát hành có chọn lọc</dt><dd><code>U2</code></dd></div>
+  </dl>
+  <div class='table-wrap' role='region' aria-label='Bảng phán quyết kiểm chứng' tabindex='0'><table><caption>Kiểm chứng phát biểu sau khi sinh (POST)</caption><thead><tr><th scope='col'>Đơn vị</th><th scope='col'>Decision-1</th><th scope='col'>Kiểm chứng sâu bằng Neon</th><th scope='col'>Phán quyết tổng hợp</th><th scope='col'>Phát hành</th></tr></thead><tbody><tr><th scope='row'><code>U1</code></th><td><code>supported</code><br><code>conflict</code></td><td><code>supported</code><br><code>clear</code></td><td><code>supported</code><br><code>conflict</code></td><td>Bỏ</td></tr><tr><th scope='row'><code>U2</code></th><td><code>supported</code><br><code>clear</code></td><td>—</td><td><code>supported</code><br><code>clear</code></td><td>Giữ</td></tr></tbody></table></div><h3>Trích dẫn đã phát hành</h3><ul class='evidence'><li><strong>NICE NG226 (2022) · tr. 7</strong><div><code>nice_ng226_2022:clinical_recommendation:860d3941b3a8cee1</code></div></li></ul><details><summary>Các đơn vị trong gói bằng chứng cuối</summary><ul class='evidence'><li><strong>NICE NG226 (2022) · tr. 7</strong><div><code>nice_ng226_2022:clinical_recommendation:860d3941b3a8cee1</code></div></li><li><strong>VA/DoD (2026) · tr. 23</strong><div><code>va_dod_oa_2026:clinical_recommendation:9d64255b36788e48</code></div></li><li><strong>EULAR (cập nhật 2023) · tr. 4–5</strong><div><code>eular_koa_2023:atomic:unit:3a6d90837ef5986c</code></div><p>Ngữ cảnh đơn vị mẹ <code>eular_koa_2023:clinical_recommendation:9b8770569f2b3566</code></p></li><li><strong>EULAR (cập nhật 2023) · tr. 4–5</strong><div><code>eular_koa_2023:clinical_recommendation:9b8770569f2b3566</code></div></li><li><strong>NICE NG226 (2022) · tr. 7</strong><div><code>nice_ng226_2022:atomic:unit:f22e242eb9d95fd1</code></div><p>Ngữ cảnh đơn vị mẹ <code>nice_ng226_2022:clinical_recommendation:c166360caa44958b</code></p></li><li><strong>EULAR (cập nhật 2023) · tr. 4–5</strong><div><code>eular_koa_2023:atomic:unit:8ca651ae441e834c</code></div><p>Ngữ cảnh đơn vị mẹ <code>eular_koa_2023:clinical_recommendation:9b8770569f2b3566</code></p></li><li><strong>NICE NG226 (2022) · tr. 7</strong><div><code>nice_ng226_2022:atomic:unit:8e153ef22c07747c</code></div><p>Ngữ cảnh đơn vị mẹ <code>nice_ng226_2022:clinical_recommendation:c166360caa44958b</code></p></li><li><strong>NICE NG226 (2022) · tr. 8</strong><div><code>nice_ng226_2022:atomic:unit:9560456d95912458</code></div><p>Ngữ cảnh đơn vị mẹ <code>nice_ng226_2022:clinical_recommendation:680a65b46c3eeda3</code></p></li></ul></details><details><summary>Ứng viên truy xuất bổ sung theo hạng</summary><p><code>eular_koa_2023:atomic:unit:3a6d90837ef5986c</code>, <code>eular_koa_2023:clinical_recommendation:9b8770569f2b3566</code>, <code>nice_ng226_2022:atomic:unit:f22e242eb9d95fd1</code>, <code>eular_koa_2023:atomic:unit:8ca651ae441e834c</code>, <code>nice_ng226_2022:atomic:unit:8e153ef22c07747c</code>, <code>nice_ng226_2022:atomic:unit:9560456d95912458</code>, <code>nice_ng226_2022:clinical_recommendation:680a65b46c3eeda3</code>, <code>acsqhc_koa_2024:atomic:unit:1a260fe5ac30e347</code></p></details>
+  <details><summary>Nguồn bản ghi và đối chiếu nhãn</summary>
+    <p>Lần lặp gia cố · EV-ARAG · ID <code>D1C-af5b3ac022</code></p>
+    <p>Điểm câu đúng ở lần chấm gốc <code>0</code> · Điểm theo Tham chiếu KOA hiệu chỉnh (v2) <code>0</code></p>
+    <p>SHA-256 của tệp dự đoán <code>7b5dc80e3a68fb03c0ca92a6b31eb1994df7ee8ced9ba054da0dd2b88ba9158b</code></p>
+  </details>
+</article>
+<article id="Q18" class="case" data-case="Q18" data-disposition="ABSTAIN">
+  <div class="case-head"><div><p class="eyebrow">Q18 · Lần lặp gia cố</p>
+  <h2>Từ chối dựa trên bằng chứng</h2></div>
+  <span class="state abstain">Từ chối</span></div>
+  <p class="question"><strong>Câu hỏi đã lưu, diễn ý</strong><br>Hướng dẫn nói gì về dùng mức độ trên X-quang để quyết định chuyển khám thay khớp?</p>
+  <p class="reading">Sau một lượt truy xuất bổ sung, PRE vẫn ghi thiếu bằng chứng cho O1. Hệ thống dừng trước khi sinh bản nháp và trả về kết cục từ chối.</p>
+  <dl class="steps">
+    <div><dt>Lập kế hoạch theo nghĩa vụ</dt><dd><code>O1</code></dd></div>
+    <div><dt>Truy xuất bằng chứng ban đầu</dt><dd>8 đơn vị</dd></div>
+    <div><dt>PRE ban đầu</dt><dd><code>O1</code> uncertain</dd></div>
+    <div><dt>Truy xuất bổ sung có giới hạn</dt><dd>1 lượt, 8 ứng viên theo hạng</dd></div>
+    <div><dt>Gói bằng chứng cuối</dt><dd>8 đơn vị</dd></div>
+    <div><dt>PRE cuối</dt><dd><code>O1</code> thiếu</dd></div>
+    <div><dt>Đơn vị đã phân rã</dt><dd>Không có</dd></div>
+    <div><dt>Phát hành có chọn lọc</dt><dd>Không có</dd></div>
+  </dl>
+  <p class='muted'>Lượt chạy dừng trước POST.</p><details><summary>Các đơn vị trong gói bằng chứng cuối</summary><ul class='evidence'><li><strong>NICE NG226 (2022) · tr. 15–16</strong><div><code>nice_ng226_2022:atomic:unit:5c3ec0dff09a4ab1</code></div><p>Ngữ cảnh đơn vị mẹ <code>nice_ng226_2022:clinical_recommendation:6b60a7adddd92390</code></p></li><li><strong>NICE NG226 (2022) · tr. 15–16</strong><div><code>nice_ng226_2022:clinical_recommendation:6b60a7adddd92390</code></div></li><li><strong>NICE NG226 (2022) · tr. 15</strong><div><code>nice_ng226_2022:clinical_recommendation:be93de32168e9fcb</code></div></li><li><strong>ACSQHC (2024) · tr. 40</strong><div><code>acsqhc_koa_2024:quality_statement:36a84fff9f0b9441</code></div></li><li><strong>VA/DoD (2026) · tr. 23</strong><div><code>va_dod_oa_2026:atomic:unit:b158262300c86b76</code></div><p>Ngữ cảnh đơn vị mẹ <code>va_dod_oa_2026:clinical_recommendation:66cadc5331c5b1a5</code></p></li><li><strong>VA/DoD (2026) · tr. 23</strong><div><code>va_dod_oa_2026:clinical_recommendation:66cadc5331c5b1a5</code></div></li><li><strong>ACSQHC (2024) · tr. 17</strong><div><code>acsqhc_koa_2024:atomic:unit:b21be212f8441df3</code></div><p>Ngữ cảnh đơn vị mẹ <code>acsqhc_koa_2024:quality_statement:365e900f051223b1</code></p></li><li><strong>ACSQHC (2024) · tr. 17</strong><div><code>acsqhc_koa_2024:quality_statement:365e900f051223b1</code></div></li></ul></details><details><summary>Ứng viên truy xuất bổ sung theo hạng</summary><p><code>nice_ng226_2022:atomic:unit:5c3ec0dff09a4ab1</code>, <code>nice_ng226_2022:clinical_recommendation:6b60a7adddd92390</code>, <code>nice_ng226_2022:clinical_recommendation:be93de32168e9fcb</code>, <code>acsqhc_koa_2024:quality_statement:36a84fff9f0b9441</code>, <code>va_dod_oa_2026:atomic:unit:b158262300c86b76</code>, <code>va_dod_oa_2026:clinical_recommendation:66cadc5331c5b1a5</code>, <code>acsqhc_koa_2024:atomic:unit:b21be212f8441df3</code>, <code>acsqhc_koa_2024:quality_statement:365e900f051223b1</code></p></details>
+  <details><summary>Nguồn bản ghi và đối chiếu nhãn</summary>
+    <p>Lần lặp gia cố · EV-ARAG · ID <code>D1C-b6a3e57b2b</code></p>
+    <p>Điểm câu đúng ở lần chấm gốc <code>0</code> · Điểm theo Tham chiếu KOA hiệu chỉnh (v2) <code>0</code></p>
+    <p>SHA-256 của tệp dự đoán <code>7b5dc80e3a68fb03c0ca92a6b31eb1994df7ee8ced9ba054da0dd2b88ba9158b</code></p>
+  </details>
+</article>
+<article id="Q11" class="case" data-case="Q11" data-disposition="TECHNICAL_FAILURE">
+  <div class="case-head"><div><p class="eyebrow">Q11 · Đánh giá ban đầu</p>
+  <h2>Lỗi kỹ thuật</h2></div>
+  <span class="state technical_failure">Lỗi kỹ thuật</span></div>
+  <p class="question"><strong>Câu hỏi đã lưu, diễn ý</strong><br>Có khuyến nghị châm cứu hoặc châm kim khô cho người thoái hóa khớp không?</p>
+  <p class="reading">Lỗi HTTP 400 xuất hiện tại bộ lập kế hoạch truy vấn theo nghĩa vụ. Lượt thực thi dừng trước truy xuất.</p>
+  <dl class="steps">
+    <div><dt>Lập kế hoạch theo nghĩa vụ</dt><dd>Dừng trước khi có kế hoạch</dd></div>
+    <div><dt>Truy xuất bằng chứng ban đầu</dt><dd>Chưa thực hiện</dd></div>
+    <div><dt>PRE ban đầu</dt><dd>Chưa thực hiện</dd></div>
+    <div><dt>Truy xuất bổ sung có giới hạn</dt><dd>Chưa thực hiện</dd></div>
+    <div><dt>Gói bằng chứng cuối</dt><dd>0 đơn vị</dd></div>
+    <div><dt>PRE cuối</dt><dd>Chưa thực hiện</dd></div>
+    <div><dt>Đơn vị đã phân rã</dt><dd>Không có</dd></div>
+    <div><dt>Phát hành có chọn lọc</dt><dd>Không có</dd></div>
+  </dl>
+  <p class='muted'>Lượt chạy dừng trước POST.</p>
+  <details><summary>Nguồn bản ghi và đối chiếu nhãn</summary>
+    <p>Đánh giá ban đầu · EV-ARAG · ID <code>D1C-469bf209c9</code></p>
+    <p>Điểm câu đúng ở lần chấm gốc <code>0</code> · Điểm theo Tham chiếu KOA hiệu chỉnh (v2) <code>0</code></p>
+    <p>SHA-256 của tệp dự đoán <code>0303897fcbbcb11dd4a7b29375e1c1ec1f6a8edd4fd33bbf91d006e4fa907cac</code></p>
+  </details>
+</article>
+</main>
+</body></html>

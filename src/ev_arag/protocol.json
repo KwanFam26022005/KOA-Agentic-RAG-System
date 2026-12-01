@@ -1,0 +1,123 @@
+{
+  "protocol_id": "KOA-T20-v1-draft",
+  "status": "development_only",
+  "parent": "../research_improvement_task19/PRE_IMPLEMENTATION_DECISION.md",
+  "corpus": {
+    "path": "benchmark/IT-Project/review_release_candidates/KOA-GuidelineBench-rc0.2.0/runtime/data/knowledge/evidence_units.jsonl",
+    "sha256": "f9cdcccd5a0e97784ee59ceeb43292a6a8419c61ed6825180e37256e66e1de52",
+    "minilm_records": "research_execution_task16/candidate/Agentic-RAG/benchmarks/local/indexes/koa_rc02_medcpt_l2_v1/build-1/records.json",
+    "records_sha256": "41a0f6fbc679861df4e60beb5c96abbc3781a577e63ec53327a76fa5b29db6fd",
+    "encoder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "86741b4e3f5cb7765a600d3a3d55a0f6a6cb443d",
+    "max_encoder_tokens": 128,
+    "encoder_sha256": {
+      "model.safetensors": "eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b",
+      "tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+      "tokenizer_config.json": "cac868512d555e9ac37a33c28300d36931ae4b5ddff43f1ca9bdacfe6fcd9dc8",
+      "special_tokens_map.json": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+      "config.json": "6300193cb75e01cf80c96decef7187dfb33094d97cc1490b7ead6ff134476e4e",
+      "sentence_bert_config.json": "70f4448f31320443fe3557cacea5abf2dcc4915dda8c80646bec9f3bb0aa5a1f",
+      "1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+    }
+  },
+  "router": {
+    "hydrogen": {
+      "model": "google/gemini-4-hydrogen",
+      "canonical_slug": "google/gemini-4-hydrogen-20261112",
+      "provider": "google-ai-studio",
+      "input_per_million": "1.50",
+      "output_per_million": "7.50"
+    },
+    "decision": {
+      "model": "google/gemini-decision-1",
+      "canonical_slug": "google/gemini-decision-1-20261111",
+      "provider": "google-ai-studio",
+      "input_per_million": "0.10",
+      "output_per_million": "0"
+    },
+    "neon": {
+      "model": "google/gemini-4-neon",
+      "canonical_slug": "google/gemini-4-neon-20261118",
+      "provider": "google-ai-studio",
+      "input_per_million": "3.00",
+      "output_per_million": "15.00"
+    }
+  },
+  "limits": {
+    "obligations": 4,
+    "verification_units": 8,
+    "evidence": 8,
+    "evidence_utf8_bytes": 16000,
+    "parent_context_utf8_bytes": 480,
+    "corrective_retrievals": 1,
+    "max_decision_questions": 64,
+    "max_verifier_dependencies_per_unit": 2,
+    "max_deep_calls": 1,
+    "max_infrastructure_retries_per_intent": 1,
+    "max_question_utf8_bytes": 1800,
+    "max_draft_utf8_bytes": 3500
+  },
+  "arms": {
+    "A0": "binary",
+    "A1": "flat",
+    "A2": "dependency",
+    "A3": "hydrogen_verifier_flat",
+    "E0": "vanilla_minilm_hydrogen",
+    "E1": "native_b2_port_minilm_hydrogen",
+    "E2": "dependency_candidate"
+  },
+  "method_contract": {
+    "universe": "U = ordered, complete, original draft spans after decomposition",
+    "common_eligibility": "V contains supported scoped units with valid inline witnesses, intact or context-dependent qualifiers, and no unresolved conflict. V is closed under shared structural anchors.",
+    "flat": "S_flat = V",
+    "dependency_aware": "S_dep is the greatest S subset V such that for all u in S, required(u) is a subset of S and no essential premise for u is unrepresented.",
+    "mandatory_semantics": "AND across units. Units that only make sense together can form a cycle. A missing or out-of-scope target cannot satisfy an edge.",
+    "alternative_witnesses": "OR across candidate evidence sets; an entire selected set is needed, and only original in-scope citations may be retained.",
+    "assembly": "Keep exact ordered spans and repeat validation before adding only deterministic limitation text. Native Decision observations and conditional Neon observations are shared across A0, A1 and A2.",
+    "reuse": "Per-stage observation identity includes endpoint, model revision, provider and exact request body. A changed evidence set, wording, citation, scope, prompt or configuration gives a different identity.",
+    "uncertainty": "Escalate explicit uncertainty, unresolved material dependency, essential qualifier concern, disagreement, material conflict, ambiguity and critical exception. No numerical confidence threshold is precommitted."
+  },
+  "planned": {
+    "development": 24,
+    "final_addressable": 96,
+    "final_unanswerable": 24,
+    "oracle_evidence": 8,
+    "missing_essential_premise": 8,
+    "counter_evidence_insertion": 8,
+    "repeat_e2e": 24
+  },
+  "analysis": {
+    "primary": [
+      "A2",
+      "A1"
+    ],
+    "secondary": [
+      [
+        "A2",
+        "A0"
+      ],
+      [
+        "A1",
+        "A3"
+      ],
+      [
+        "E2",
+        "E1"
+      ],
+      [
+        "E2",
+        "E0"
+      ]
+    ],
+    "bootstrap_draws": 10000,
+    "seed": 19,
+    "alpha": 0.05,
+    "min_mean_vcoc_delta": 0.1,
+    "new_serious_error_upper_bound": 0.05,
+    "new_serious_error_unit_pending_lock": "Calculate the Task 19 independent-intent bound only if supported by the dependence structure. The provisional implementation checks families with any new serious error conservatively. Dev and the independent cohort review must settle this before final.",
+    "max_runtime_cost_ratio": 1.2,
+    "e2e_min_coverage_delta": -0.05,
+    "uncertainty_policy": "verdict_unresolved_disagreement",
+    "confidence_threshold": null
+  }
+}

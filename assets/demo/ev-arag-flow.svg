@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="title desc">
+<title id="title">EV-ARAG query flow for Q01</title>
+<desc id="desc">The hardened-run trace shows a question planned into two obligations. PRE finds a partial obligation and triggers one corrective retrieval pass. Both obligations become sufficient, POST supports one claim unit, and the answer is released with three citations.</desc>
+<style>
+text { font-family: system-ui, sans-serif; }
+.token { animation: follow-flow 14s linear infinite; }
+.progress { animation: progress 14s linear infinite; transform-origin: 0 0; }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.phase-question { animation: phase-question 14s step-end infinite; animation-delay: 0s; }
+@keyframes phase-question { 0% { opacity: 1; } 10.71428571%, 100% { opacity: 0; } }
+.phase-plan { animation: phase-plan 14s step-end infinite; animation-delay: 1.5s; }
+@keyframes phase-plan { 0% { opacity: 1; } 10.71428571%, 100% { opacity: 0; } }
+.phase-retrieve { animation: phase-retrieve 14s step-end infinite; animation-delay: 3s; }
+@keyframes phase-retrieve { 0% { opacity: 1; } 10.71428571%, 100% { opacity: 0; } }
+.phase-pre-one { animation: phase-pre-one 14s step-end infinite; animation-delay: 4.5s; }
+@keyframes phase-pre-one { 0% { opacity: 1; } 10.71428571%, 100% { opacity: 0; } }
+.phase-corrective { animation: phase-corrective 14s step-end infinite; animation-delay: 6s; }
+@keyframes phase-corrective { 0% { opacity: 1; } 12.50000000%, 100% { opacity: 0; } }
+.phase-pre-two { animation: phase-pre-two 14s step-end infinite; animation-delay: 7.75s; }
+@keyframes phase-pre-two { 0% { opacity: 1; } 10.71428571%, 100% { opacity: 0; } }
+.phase-verify { animation: phase-verify 14s step-end infinite; animation-delay: 9.25s; }
+@keyframes phase-verify { 0% { opacity: 1; } 17.85714286%, 100% { opacity: 0; } }
+.phase-release { animation: phase-release 14s step-end infinite; animation-delay: 11.75s; }
+@keyframes phase-release { 0% { opacity: 1; } 16.07142857%, 100% { opacity: 0; } }
+@keyframes follow-flow {
+  0.00000000% { transform: translate(222px, 168px); }
+  8.92857143% { transform: translate(222px, 168px); }
+  10.71428571% { transform: translate(452px, 168px); }
+  19.64285714% { transform: translate(452px, 168px); }
+  21.42857143% { transform: translate(682px, 168px); }
+  30.35714286% { transform: translate(682px, 168px); }
+  32.14285714% { transform: translate(912px, 168px); }
+  41.07142857% { transform: translate(912px, 168px); }
+  42.85714286% { transform: translate(912px, 279px); }
+  53.57142857% { transform: translate(912px, 279px); }
+  55.35714286% { transform: translate(682px, 279px); }
+  64.28571429% { transform: translate(682px, 279px); }
+  66.07142857% { transform: translate(452px, 279px); }
+  82.14285714% { transform: translate(452px, 279px); }
+  83.92857143% { transform: translate(222px, 279px); }
+  100.00000000% { transform: translate(222px, 279px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phase { animation: none; opacity: 0; }
+  .phase-release { opacity: 1; }
+  .token, .progress { animation: none; display: none; }
+}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#526478"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M236 168 L263 168" stroke="#526478" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M466 168 L493 168" stroke="#526478" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M696 168 L723 168" stroke="#526478" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M912 234 L912 264" stroke="#526478" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M724 279 L697 279" stroke="#526478" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M494 279 L467 279" stroke="#526478" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M264 279 L237 279" stroke="#526478" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="36" y="156" width="198" height="76" rx="9" fill="#F5F7FA" stroke="#8593A1" stroke-width="1.5"/>
+<g class="phase phase-question" opacity="1"><rect x="36" y="156" width="198" height="76" rx="9" fill="#E5EFF8" stroke="#2C5F8A" stroke-width="3"/></g>
+<rect x="266" y="156" width="198" height="76" rx="9" fill="#F5F7FA" stroke="#8593A1" stroke-width="1.5"/>
+<g class="phase phase-plan" opacity="0"><rect x="266" y="156" width="198" height="76" rx="9" fill="#E5EFF8" stroke="#2C5F8A" stroke-width="3"/></g>
+<rect x="496" y="156" width="198" height="76" rx="9" fill="#F5F7FA" stroke="#8593A1" stroke-width="1.5"/>
+<g class="phase phase-retrieve" opacity="0"><rect x="496" y="156" width="198" height="76" rx="9" fill="#E5EFF8" stroke="#2C5F8A" stroke-width="3"/></g>
+<rect x="726" y="156" width="198" height="76" rx="9" fill="#F5F7FA" stroke="#8593A1" stroke-width="1.5"/>
+<g class="phase phase-pre-one" opacity="0"><rect x="726" y="156" width="198" height="76" rx="9" fill="#E5EFF8" stroke="#2C5F8A" stroke-width="3"/></g>
+<rect x="726" y="267" width="198" height="76" rx="9" fill="#F5F7FA" stroke="#8593A1" stroke-width="1.5"/>
+<g class="phase phase-corrective" opacity="0"><rect x="726" y="267" width="198" height="76" rx="9" fill="#E5EFF8" stroke="#2C5F8A" stroke-width="3"/></g>
+<rect x="496" y="267" width="198" height="76" rx="9" fill="#F5F7FA" stroke="#8593A1" stroke-width="1.5"/>
+<g class="phase phase-pre-two" opacity="0"><rect x="496" y="267" width="198" height="76" rx="9" fill="#E5EFF8" stroke="#2C5F8A" stroke-width="3"/></g>
+<rect x="266" y="267" width="198" height="76" rx="9" fill="#F5F7FA" stroke="#8593A1" stroke-width="1.5"/>
+<g class="phase phase-verify" opacity="0"><rect x="266" y="267" width="198" height="76" rx="9" fill="#E5EFF8" stroke="#2C5F8A" stroke-width="3"/></g>
+<rect x="36" y="267" width="198" height="76" rx="9" fill="#F5F7FA" stroke="#8593A1" stroke-width="1.5"/>
+<g class="phase phase-release" opacity="0"><rect x="36" y="267" width="198" height="76" rx="9" fill="#E5EFF8" stroke="#2C5F8A" stroke-width="3"/></g>
+<text x="36" y="52" font-size="32" fill="#1D2733" font-weight="700" text-anchor="start">EV-ARAG query flow</text>
+<text x="924" y="49" font-size="16" fill="#526478" font-weight="400" text-anchor="end">Hardened run · Archived trace</text>
+<text x="36" y="94" font-size="22" fill="#1D2733" font-weight="400" text-anchor="start">Which imaging tests are inappropriate for diagnosing knee OA,</text>
+<text x="36" y="120" font-size="22" fill="#1D2733" font-weight="400" text-anchor="start">and which is first-line when imaging is warranted?</text>
+<text x="48" y="199" font-size="16" fill="#1D2733" font-weight="700" text-anchor="start">Input question</text>
+<text x="48" y="220" font-size="15" fill="#526478" font-weight="400" text-anchor="start">Q01 · Paraphrased</text>
+<text x="278" y="199" font-size="16" fill="#1D2733" font-weight="700" text-anchor="start">Plan obligations</text>
+<text x="278" y="220" font-size="15" fill="#526478" font-weight="400" text-anchor="start">Two obligations</text>
+<text x="508" y="199" font-size="16" fill="#1D2733" font-weight="700" text-anchor="start">Retrieve evidence</text>
+<text x="508" y="220" font-size="15" fill="#526478" font-weight="400" text-anchor="start">MiniLM · top 8</text>
+<text x="738" y="199" font-size="16" fill="#1D2733" font-weight="700" text-anchor="start">PRE round 1</text>
+<text x="738" y="220" font-size="15" fill="#526478" font-weight="400" text-anchor="start">O2 partial</text>
+<text x="738" y="310" font-size="16" fill="#1D2733" font-weight="700" text-anchor="start">Corrective retrieval</text>
+<text x="738" y="331" font-size="15" fill="#526478" font-weight="400" text-anchor="start">1 pass · 8 candidates</text>
+<text x="508" y="310" font-size="16" fill="#1D2733" font-weight="700" text-anchor="start">PRE round 2</text>
+<text x="508" y="331" font-size="15" fill="#526478" font-weight="400" text-anchor="start">Both sufficient</text>
+<text x="278" y="310" font-size="16" fill="#1D2733" font-weight="700" text-anchor="start">Generate + verify</text>
+<text x="278" y="331" font-size="15" fill="#526478" font-weight="400" text-anchor="start">One claim unit (U1)</text>
+<text x="48" y="310" font-size="16" fill="#1D2733" font-weight="700" text-anchor="start">Selective release</text>
+<text x="48" y="331" font-size="15" fill="#526478" font-weight="400" text-anchor="start">FULL · 3 citations</text>
+<rect x="36" y="370" width="888" height="136" rx="9" fill="#EDF2F6" stroke="none" stroke-width="1.5"/>
+<g class="phase phase-question" opacity="1"><text x="52" y="405" font-size="22" fill="#1D2733" font-weight="700" text-anchor="start">Input question</text><text x="52" y="434" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">One archived knee OA guideline question from the hardened run.</text><text x="52" y="457" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">The offline replay makes 0 model calls.</text></g>
+<g class="phase phase-plan" opacity="0"><text x="52" y="405" font-size="22" fill="#1D2733" font-weight="700" text-anchor="start">Plan obligations</text><text x="52" y="434" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">O1 · Identify inappropriate imaging for diagnosis.</text><text x="52" y="457" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">O2 · Identify first-line imaging when warranted.</text></g>
+<g class="phase phase-retrieve" opacity="0"><text x="52" y="405" font-size="22" fill="#1D2733" font-weight="700" text-anchor="start">Retrieve evidence</text><text x="52" y="434" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">MiniLM retrieves 8 units for the initial evidence bundle.</text><text x="52" y="457" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">ACSQHC 4 · NICE 3 · VA/DoD 1</text></g>
+<g class="phase phase-pre-one" opacity="0"><text x="52" y="405" font-size="22" fill="#1D2733" font-weight="700" text-anchor="start">PRE round 1</text><text x="52" y="434" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">O1 sufficient · O2 partial</text><text x="52" y="457" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">The remaining evidence gap for O2 triggers a corrective pass.</text></g>
+<g class="phase phase-corrective" opacity="0"><text x="52" y="405" font-size="22" fill="#1D2733" font-weight="700" text-anchor="start">Corrective retrieval</text><text x="52" y="434" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">1 pass · 8 candidates</text><text x="52" y="457" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">Add new evidence while retaining units that already support obligations.</text></g>
+<g class="phase phase-pre-two" opacity="0"><text x="52" y="405" font-size="22" fill="#1D2733" font-weight="700" text-anchor="start">PRE round 2</text><text x="52" y="434" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">O1 sufficient · O2 sufficient</text><text x="52" y="457" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">Both obligations now have evidence for grounded generation.</text></g>
+<g class="phase phase-verify" opacity="0"><text x="52" y="405" font-size="22" fill="#1D2733" font-weight="700" text-anchor="start">Generate + verify</text><text x="52" y="434" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">Hydrogen drafts the answer and extracts one claim unit (U1).</text><text x="52" y="457" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">POST finds support, citation entailment and no counter-evidence.</text></g>
+<g class="phase phase-release" opacity="0"><text x="52" y="405" font-size="22" fill="#1D2733" font-weight="700" text-anchor="start">Selective release</text><text x="52" y="434" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">U1 released · FULL · 3 citations</text><text x="52" y="457" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">MRI, CT and ultrasound are inappropriate for diagnosis. X-ray is first-line when indicated.</text><text x="52" y="480" font-size="18" fill="#1D2733" font-weight="400" text-anchor="start">ACSQHC · 794b   |   ACSQHC · 0c21   |   VA/DoD · becf</text></g>
+<circle class="token" r="5" fill="#2C5F8A" transform="translate(222 168)"/>
+<g transform="translate(36 516)">
+  <rect width="888" height="3" fill="#EDF2F6"/>
+  <rect class="progress" width="888" height="3" fill="#2C5F8A"/>
+</g>
+</svg>
