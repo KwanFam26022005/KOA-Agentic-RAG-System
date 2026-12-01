@@ -33,4 +33,4 @@ The archived hardened run asked which imaging tests were inappropriate for diagn
 6. Hydrogen drafted and decomposed the answer into one unit, U1. POST marked it supported, with citation entailment and no counter-evidence. The Neon review was skipped for this unit.
 7. The policy released U1 as `FULL` with three citation IDs, ACSQHC `794b`, ACSQHC `0c21` and VA/DoD `becf`.
 
-[Animated trace](../assets/demo/ev-arag-flow.svg) · [Offline replay file](../src/demo/replay.html)
+[Walkthrough video (MP4)](../assets/demo/ev-arag-walkthrough.mp4) · [Animated flow diagram](../assets/demo/ev-arag-flow.svg) · [Offline replay file](../src/demo/replay.html)
