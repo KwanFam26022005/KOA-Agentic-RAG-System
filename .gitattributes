@@ -1,0 +1,3 @@
+# Keep exact bytes: src/verify_results.py checks SHA-256 of these files
+src/** -text
+data/** -text
