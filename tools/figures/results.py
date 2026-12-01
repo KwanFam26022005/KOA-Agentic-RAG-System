@@ -10,15 +10,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
-from matplotlib.patches import Patch  # noqa: E402
 
 import figkit  # noqa: E402,F401  (sets rcParams)
 import stats  # noqa: E402
-from figkit import INK, RET  # noqa: E402
+from figkit import INK  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "assets" / "figures"
 CM = 1 / 2.54
-LIGHT, DARK, GRAY, GRAY_L, ORANGE, ORANGE_L = "#AFC3D6", "#2C5F8A", "#B4BDC6", "#E3B7A6", "#C0522B", "#E3B7A6"
+LIGHT, DARK, ORANGE = "#AFC3D6", "#2C5F8A", "#C0522B"
 NAMES = {"dense": "MedCPT", "bm25_heading": "BM25\n+heading", "rrf_text": "RRF\ntext",
          "rrf_heading": "RRF\n+heading", "multilingual_dense": "MiniLM\n(multilingual)"}
 
@@ -49,21 +48,19 @@ def retrieval(out_dir):
     fig, ax = plt.subplots(figsize=(16 * CM, 7 * CM))
     x = np.arange(len(keys))
     w = 0.38
-    for off, lang in ((-w / 2, "en"), (w / 2, "vi")):
+    for off, lang, name, color in ((-w / 2, "en", "English", DARK), (w / 2, "vi", "Vietnamese", ORANGE)):
         vals = [r[k][lang] for k in keys]
-        cols = [(RET if lang == "en" else ORANGE) if k == "multilingual_dense" else (GRAY if lang == "en" else GRAY_L)
-                for k in keys]
-        bars = ax.bar(x + off, vals, w, color=cols, zorder=3)
+        bars = ax.bar(x + off, vals, w, color=color, label=name, zorder=3)
         for b, v in zip(bars, vals):
             ax.text(b.get_x() + w / 2, v + 1.5, f"{v:.1f}", ha="center", va="bottom", fontsize=8.5, color=INK)
     ax.set_xticks(x, [NAMES[k] for k in keys], fontsize=9)
+    ax.get_xticklabels()[keys.index("multilingual_dense")].set_fontweight("bold")
     ax.set_ylim(0, 100)
     ax.set_ylabel("Coverage@8 (%)", fontsize=10, color=INK)
-    ax.set_title("Bilingual retrieval: 20 intents x {English, Vietnamese} queries", fontsize=10.5, color=INK,
+    ax.set_title("Retrieval coverage by query language (20 bilingual intents)", fontsize=10.5, color=INK,
                  loc="left")
     _style(ax)
-    ax.legend([Patch(color=GRAY), Patch(color=GRAY_L)], ["English query", "Vietnamese query"], fontsize=9,
-              frameon=False, loc="upper left", ncol=2)
+    ax.legend(fontsize=9, frameon=False, loc="upper left", ncol=2)
     fig.tight_layout()
     return _save(fig, out_dir, "results-retrieval")
 
@@ -115,7 +112,7 @@ def cac(out_dir):
     ax.set_xticks(x, arms, fontsize=9.5)
     ax.set_ylim(0, 100)
     ax.set_ylabel("Correct-answer coverage (%)", fontsize=9.5, color=INK)
-    ax.set_title("End-to-end KOA QA (20 answerable intents), 95% Wilson CI", fontsize=10.5, color=INK, loc="left")
+    ax.set_title("End-to-end KOA QA (20 addressable intents), 95% Wilson CI", fontsize=10.5, color=INK, loc="left")
     _style(ax)
     ax.legend(fontsize=9, frameon=False, loc="upper right", ncol=2)
     fig.tight_layout()
@@ -134,14 +131,14 @@ def outcomes(out_dir):
         vals = np.array([o[a][key] for a in arms])
         ax.barh(y, vals, left=left, color=col, height=0.6, zorder=3, label=lab, edgecolor="white")
         for yy, l, v in zip(y, left, vals):
-            if v >= 2:
+            if v:
                 ax.text(l + v / 2, yy, str(v), ha="center", va="center", fontsize=9.5, fontweight="bold",
                         color=INK if col == "#C9D1D9" else "white")
         left += vals
     ax.set_yticks(y, arms, fontsize=9.5)
     ax.set_xlim(0, 40)
-    ax.set_xlabel("answers (20 intents x 2 runs)", fontsize=9.5, color=INK)
-    ax.set_title("What each system released", fontsize=10.5, color=INK, loc="left")
+    ax.set_xlabel("Attempts (20 intents × 2 runs)", fontsize=9.5, color=INK)
+    ax.set_title("Answer outcomes by system", fontsize=10.5, color=INK, loc="left")
     _style(ax, "x")
     ax.legend(fontsize=8.5, frameon=False, ncol=4, loc="upper center", bbox_to_anchor=(0.45, -0.32))
     fig.tight_layout()

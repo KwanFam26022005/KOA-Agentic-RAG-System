@@ -278,6 +278,9 @@ def test_shared_draft_failure_does_not_poison_eligible_e2(monkeypatch):
 
 
 def test_historical_failure_request_reconstruction_and_dependency_replay():
+    predictions = runner.ORIGINAL / "koa_predictions.jsonl"
+    if not runner.HISTORICAL_DB.is_file() or not predictions.is_file():
+        pytest.skip("Requires the historical call ledger and KOA predictions from the research workspace")
     historical = {(r["cell"], r["stage"]): r for r in runner.historical_calls()}
     for _, _, old, stage, operation in qualification.cases():
         if old is None:
@@ -286,14 +289,17 @@ def test_historical_failure_request_reconstruction_and_dependency_replay():
         with pytest.raises(Failure, match="OFFLINE_REQUEST_CAPTURE"):
             operation(qualification.NamedStage(cell, stage))
         assert cell.identity == historical[(old, stage)]["identity"]
-    recorded = read_jsonl(runner.ORIGINAL / "koa_predictions.jsonl")
+    recorded = read_jsonl(predictions)
     assert len(recorded) == 24
     for row in recorded:
         assert replay_dependency(row["outputs"]["E2"], row["shared"].get("E2")) == row["outputs"]["E2-D"]
 
 
 def test_archived_pre_neon_observations_preserve_wire_and_restore_tuple_types():
-    row = next(row for row in read_jsonl(runner.ORIGINAL / "koa_predictions.jsonl") if row["id"] == "D1C-0ac8f2deeb")
+    predictions = runner.ORIGINAL / "koa_predictions.jsonl"
+    if not predictions.is_file():
+        pytest.skip("Requires archived KOA predictions from the research workspace")
+    row = next(row for row in read_jsonl(predictions) if row["id"] == "D1C-0ac8f2deeb")
     wire = row["traces"]["E1"]["decision_post"]["observations"]
     (observation,) = qualification._recorded_observations(wire)
     assert isinstance(observation.counter_ids, tuple)

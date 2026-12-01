@@ -1,10 +1,10 @@
-# Dữ liệu chiếu để đối chiếu kết quả nghiên cứu
+# Archived evaluation projections
 
-| Tệp | Đơn vị | Nội dung |
+| File | Records | Contents |
 |---|---|---|
-| `retrieval_scores.csv` | 200 ô biến thể câu hỏi–cấu hình | 20 ý định song ngữ, 5 cấu hình và số nghĩa vụ có bằng chứng phù hợp trong 8 vị trí đầu. |
-| `external_relations.csv` | 240 dòng cặp–lần chạy | 120 cặp MedAESQA ở mỗi lần, nhãn quan hệ đã công bố, 3 dự đoán và trạng thái chuyển kiểm chứng sâu. |
-| `koa_scorecard.csv` | 192 ô | 24 câu × 4 cấu hình × 2 lần. Điểm đúng gốc, đọc lại theo nguồn, đối chứng quy tắc gốc và tham chiếu hiệu chỉnh cùng kết cục đã lưu. |
-| `expected_results.json` | Bảng và thông tin căn cứ | Kết quả tổng hợp theo hợp đồng, băm của nguồn và của Tham chiếu KOA hiệu chỉnh (v2). |
+| [retrieval_scores.csv](retrieval_scores.csv) | 200 query-variant and configuration rows | 20 bilingual intents and five rankers, with counts of obligations covered by the first eight results. |
+| [external_relations.csv](external_relations.csv) | 240 pair and run rows | 120 MedAESQA pairs in each run, with published relation labels, three predictions and escalation status. |
+| [koa_scorecard.csv](koa_scorecard.csv) | 192 intent, arm and run rows | 24 intents × 4 arms × 2 runs, with original and reassessed scores, literal-rule control, corrected-reference scores and stored outcomes. |
+| [expected_results.json](expected_results.json) | Aggregate tables and provenance | Results under the recorded scoring protocols, source hashes and the corrected KOA reference (v2) hash. |
 
-Mã cột và định danh lưu trữ được giữ để đối chiếu với hồ sơ gốc. Xem `src/docs/scientific_nomenclature.md` để tra nhãn khoa học. Các tệp chứa bản chiếu kết quả và nhãn rời rạc. Dữ liệu để tra nguồn đầy đủ, nội dung hướng dẫn và chứng cứ nguyên văn có điều kiện truy cập riêng. Nhãn KOA có hỗ trợ AI và thuộc tập phát triển đã tiếp xúc. Không có người thẩm định lâm sàng đủ chuyên môn trong nghiên cứu này. MedAESQA cung cấp nhãn quan hệ do người chú giải trong tập ngoài. [Dữ liệu MedAESQA](https://doi.org/10.17605/OSF.IO/ydbzq)
+Column names and record IDs match the archived study records. The projections contain scores, labels and minimal identifiers. Access to the full guideline and evidence records is governed by the source terms. The KOA labels are AI-assisted and belong to an exposed development set. The study had no qualified clinical reviewer. The external verifier labels come from the published MedAESQA human annotations. [Study terminology](../src/docs/scientific_nomenclature.md) · [Data terms](LICENSE-DATA.md) · [MedAESQA](https://doi.org/10.17605/OSF.IO/ydbzq)

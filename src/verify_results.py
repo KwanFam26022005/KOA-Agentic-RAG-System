@@ -177,7 +177,8 @@ def main():
         "End-to-End KOA Evaluation": verify_koa(expected["koa"]),
         "model_calls": 0,
     }
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    # ASCII-safe JSON also works when Windows redirects stdout to a legacy code page.
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
