@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import subprocess
 import sys
@@ -15,10 +16,13 @@ def files(root):
 
 
 def test_verify_results_passes_from_repo_root(repo_root):
-    run = subprocess.run([sys.executable, "-B", "-X", "utf8", "src/verify_results.py"], cwd=repo_root,
-                         capture_output=True, text=True, encoding="utf-8")
+    run = subprocess.run([sys.executable, "-B", "src/verify_results.py"], cwd=repo_root,
+                         capture_output=True, text=True, encoding="cp1252",
+                         env={**os.environ, "PYTHONIOENCODING": "cp1252"})
     assert run.returncode == 0, run.stderr[-2000:]
-    assert json.loads(run.stdout)["files_verified"] == 132
+    result = json.loads(run.stdout)
+    assert result["files_verified"] == 132
+    assert result["model_calls"] == 0
 
 
 def test_no_midterm_or_build_artifacts(repo_root):
