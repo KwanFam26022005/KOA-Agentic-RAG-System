@@ -1,0 +1,84 @@
+{
+  "id": "KOA-T21-comparative-v1",
+  "title": "Xây dựng hệ thống Agentic-RAG hỗ trợ hỏi đáp y tế có kiểm chứng",
+  "design": "Comparative computational evaluation. Engineering qualification is independent of evaluation outcomes.",
+  "research_questions": {
+    "RQ-P1": "Bounded workflow feasibility and exact evidence and release traceability.",
+    "RQ-P2": "Semantic evidence attribution and corpus-grounded answer quality, completeness and selective answering.",
+    "RQ-P3": "Paired incremental effects on reliability, coverage, expenditure and latency."
+  },
+  "evidence_levels": [
+    "External published human relation annotations",
+    "Historical exposed AI-assisted KOA references and new blinded AI-assisted scoring",
+    "Deterministic structural provenance validation",
+    "Synthetic engineering contracts",
+    "Unresolved semantic judgments"
+  ],
+  "routing": {
+    "origin": "https://openrouter.ai",
+    "chat": "/api/v1/chat/completions",
+    "native_decisions": "/api/alpha/decisions",
+    "provider_allowlist": ["google-ai-studio"],
+    "provider_fallback": false,
+    "hydrogen": "google/gemini-4-hydrogen-20261112",
+    "decision": "google/gemini-decision-1-20261111",
+    "neon": "google/gemini-4-neon-20261118",
+    "chat_temperature": 0,
+    "reasoning_effort": "low",
+    "model_disclosure": "Request uses inherited public aliases with a pinned provider and exact catalog revision checked before execution. Response metadata may identify the alias instead of exposing the backend revision."
+  },
+  "external": {
+    "primary_source": "MedAESQA raw OSF v1",
+    "fallback_order": ["MedFact-Bench MedAESQA and HealthVer subsets", "Original HealthVer", "SciFact"],
+    "fallback_basis": "Data access and valid replay/scoring contract assessed before model outcomes.",
+    "unit": "One original answer sentence paired with a PubMed reference abstract. Group related pairs to avoid independence assumptions.",
+    "target_evaluation_pairs": 120,
+    "selection": "Stable stratification on original relation with grouped calibration and evaluation. Score published human relation labels. Exclude unreplayable and conflicting exact pairs before inference. Cohort manifest specifies exact realized schedule and counts.",
+    "model_inputs": "Identical claim and source abstract across arms. No expert answer, rationale excerpt chosen by annotator, expected label, retrieval or external tool input.",
+    "arms": {"V0": "Hydrogen structured classification", "V1": "Decision 1 native classification", "V2": "V1 with conditional fresh Neon classification"},
+    "escalation": "V1 mapped from original NEUTRAL or CONTRADICT triggers at most one Neon invocation; use V1 unchanged otherwise. Missing native or required Neon results are technical outcomes. Confidence is telemetry only.",
+    "label_contract": "Preserve original four labels. Three-class primary SUPPORT, CONTRADICT, NEI merge Neutral and Not Relevant only. Attribution to the supplied abstract is the target. Report original-label diagnostics separately.",
+    "primary_contrasts": ["V1−V0", "V2−V1"],
+    "metrics": "Planned and valid subset accuracy, macro-F1 and all classes/confusion, false acceptance = predicted SUPPORT among reference non-SUPPORT; false rejection = predicted non-SUPPORT among reference SUPPORT. Track failures as a separate prediction column in planned analysis with bounds, V1→V2 corrections/new errors, escalation, request cost and P50/P95 service latency."
+  },
+  "koa": {
+    "cohort": "EA_HOLDOUT24 historical/exposed matched comparative cohort, canonical Stage 1 reference, 16 fully answerable, 4 partially answerable, 4 corpus absent",
+    "unit": "One original question intent. Paired comparisons respect any shared family recorded in manifest.",
+    "repetitions": 1,
+    "corpus": "KOA-GuidelineBench-rc0.2.0, 276 units, five guideline authorities, fixed bytes",
+    "retrieval": "Local multilingual MiniLM, Task 20 source resolver, same initial retrieval and planning for E0/E1/E2.",
+    "arms": {
+      "E0": "Shared-planning unverified RAG, release original draft when substantive",
+      "E1": "Identical initial evidence and draft to E0, decompose + Decision 1 POST + conditional Neon + flat selective release",
+      "E2": "Add obligation PRE and bounded corrective retrieval, generation over allowed scope, same POST+Neon profile and flat selective release",
+      "E2-D": "Deterministic dependency closure replay of exact E2 safe inputs and dispositions."
+    },
+    "generation": "Same Hydrogen prompts and schema. E1 and E0 share a draft. E2 PRE can change allowed citation IDs and evidence; matched caches only reuse identical stage input. E2 verification receives PRE context; E1 has no PRE assessment.",
+    "neon_trigger": "Reuse Task 20 escalation_targets and hard-negative-preserving merge, with absent PRE exception signal in E1. Conditional deep verification has different scope and merge semantics from the external experiment.",
+    "limits": {"obligations": 4, "verification_units": 8, "top_evidence": 8, "bundle_text_utf8_bytes": 16000, "corrective_retrieval": 1, "pre_assessments": 2, "post_assessments_per_verified_path": 1, "deep_verifications_per_verified_path": 1, "infrastructure_retries_per_matched_intent": 1, "full_answer_regeneration": 0},
+    "primary_contrasts": ["E1−E0", "E2−E1", "E2-D−E2", "E2−E0"],
+    "contrast_scope": "E2−E1 measures the PRE+correction policy bundle. E2-D changes only deterministic release. E0 has shared planning and is not historical vanilla B0.",
+    "scoring": "Independent, deduplicated, blinded Hydrogen assist on Task 16 locked rubric; deterministic structural validation is reported separately. Never use runtime decisions as scoring labels. Technical errors, unresolved judgments, expected limitations and unsupported releases are separately tracked. An answer judged appropriate only for limitation can earn disposition credit without entering substantive correctness.",
+    "metrics": "Correct coverage in 20 addressable intents, answered coverage, conditional substantive correctness, essential obligation coverage, proper disposition, unjustified versus avoidable abstention, technical failures, claim support, citation entailment and validity, source compliance, qualifiers, reference evidence coverage, requests, tokens, cost per correct and P50/P95 latency, corrective and Neon rates."
+  },
+  "statistics": {
+    "planned_primary_denominator": "All locked units; distinguish recorded failures, missing and disputed. Conditional denominators reported with numerator and denominator. Missing outcomes do not receive correctness credit.",
+    "uncertainty": "Deterministic paired resampling by related group or intent, seed 2104, 10000 draws when sufficient groups. Small or highly sparse group counts reported descriptively. Report estimates and intervals without equivalence or clinical inference. Sensitivity bounds retain unresolved outcomes and are separate from the strict measured numerator.",
+    "risk_coverage": "Operating points only. No calibrated corpus-specific threshold or threshold grid is used.",
+    "reporting": "No significance-driven resampling or additional runs. No pooling across datasets. Preserve failed/missing independent outcomes and expose available common valid subset."
+  },
+  "budget": {
+    "authorized_max_usd": 8,
+    "contract_smoke_calibration_usd": 0.45,
+    "external_evaluation_usd": 2.70,
+    "koa_evaluation_and_offline_evaluator_usd": 4.85,
+    "authorization": "Task 21 owner approval in the active conversation. Read TASK21_MAX_SPEND_USD and OPENROUTER_API_KEY from process environment. Explicit env-file loader may set only the key in the child process.",
+    "accounting": "Atomic cumulative and phase reservations. Conservative input-byte bound for chat, 262144-token context reserve for Decisions, price pinned and chat max output reserved inclusive of reasoning. Missing usage retains full reservation. Retry counted as distinct attempt. Reasoning already included in output tokens.",
+    "reserve": "Phase headroom incorporates unbilled and bounded retry reserve. Exhaustion checkpoints the affected phase. Other authorized independent phases retain their allocations."
+  },
+  "selection_rule": {
+    "ordered_criteria": ["Engineering validity and traceability", "Reference-grounded correctness and unsupported-release constraints", "Useful-answer coverage", "Cost/latency", "Simplicity and reproducibility"],
+    "decision": "Use measured operating points and matched uncertainty. Prefer simpler profiles when complexity does not demonstrate an incremental benefit and measured trade-offs do not favor it. Explicitly report mixed effects when robust domination is absent. Preserve a verified research prototype when evidence is insufficient. Separately describe evaluated configurations and any recommended but untested runtime change."
+  },
+  "completion": "Freeze research prototype and claims once feasible planned cells, deterministic replay and analyses are closed. Missing, technical and unresolved states remain visible. No new historical holdout, final 120, DocOA re-screening or clinical inference."
+}

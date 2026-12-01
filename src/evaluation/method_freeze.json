@@ -1,0 +1,81 @@
+{
+  "protocol_id": "KOA-T21-comparative-v1",
+  "execution_status": "completed_with_recorded_failures",
+  "frozen_date_asia_ho_chi_minh": "2026-11-30",
+  "research_title": "Xây dựng hệ thống Agentic-RAG hỗ trợ hỏi đáp y tế có kiểm chứng",
+  "scope": "Computational evaluation of guideline-grounded knee osteoarthritis question answering",
+  "frozen_research_prototype": {
+    "arm": "E2",
+    "implementation": "koa.py::run_case (E2 output)",
+    "corpus": "KOA-GuidelineBench-rc0.2.0",
+    "retriever": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "retriever_revision": "86741b4e3f5cb7765a600d3a3d55a0f6a6cb443d",
+    "order": [
+      "source-aware planning and initial retrieval",
+      "obligation PRE and bounded corrective retrieval",
+      "generation over the admitted evidence bundle",
+      "context-preserving decomposition",
+      "native Decision 1 POST",
+      "conditional Neon with the locked hard-negative-preserving merge",
+      "deterministic flat selective release"
+    ],
+    "routing_and_limits": "protocol.json",
+    "phase_lock": "protocol.koa.lock.json",
+    "dispositions": ["full", "partial", "conflict", "abstain"],
+    "technical_failure_is_separate": true
+  },
+  "measured_selection": {
+    "source": "runs/KOA-T21-transport-v2/koa_results.json",
+    "arm": "E2",
+    "basis": "E2 and E2-D tied on observed answer outcomes. E2 has the simpler release policy. E2 had the highest observed strict correct and useful-answer coverage among the live arms, with higher estimated API service latency.",
+    "interpretation": "One execution per historical exposed intent, five recommendation families, and blinded AI-assisted scoring. Both E2 vs E1 gains came from one family, including a baseline HTTP 400. Strength of evidence is descriptive."
+  },
+  "proposed_deployment_profile": {
+    "status": "research_only",
+    "profile": "E2 as measured for reproducible research use",
+    "clinical_evidence": "Independent clinical validation and clinical deployment evidence are unavailable."
+  },
+  "experimental_variants": {
+    "E0": "Unverified shared-planning and shared-draft comparator",
+    "E1": "POST-only selective verification on the same initial draft as E0",
+    "E2-D": "Deterministic release-only dependency closure replay on E2 artifacts"
+  },
+  "untested_recommendations": [
+    {
+      "change": "Disable conditional Neon in E2 to simplify the engineering profile",
+      "status": "not_evaluated_end_to_end",
+      "basis": "External Neon corrected 4 verdicts and introduced 8 errors. The 3 examined KOA escalations preserved the same support and release decisions."
+    }
+  ],
+  "component_decisions": {
+    "frozen_corpus": {"decision": "KEEP", "basis": "276 evidence units with locked source and corpus identities"},
+    "multilingual_minilm": {"decision": "KEEP", "basis": "Highest reported Coverage@8 on AR20. Source scope and Q23 retrieval remain documented limits."},
+    "hydrogen_backbone": {"decision": "KEEP", "basis": "Pinned planning, generation and decomposition backbone used in every live KOA arm. The eight-span API contract passed."},
+    "obligation_pre": {"decision": "KEEP", "basis": "Measured as part of the E2 bundle. SC020 exposed a PRE hard stop on a partially sufficient bundle."},
+    "corrective_retrieval": {"decision": "KEEP", "basis": "One allowed correction, including the observed SC060 recovery. The isolated effect is unmeasured."},
+    "decision_1_post": {"decision": "KEEP", "basis": "Low external service cost and latency with more false acceptances than V0. The E1 vs E0 correctness difference depends on a disputed score."},
+    "neon": {"decision": "KEEP_CONDITIONAL", "basis": "Preserves the measured E2 profile. Incremental value is unsupported in the observed KOA escalations and the external results were mixed with a negative accuracy point estimate."},
+    "flat_selective_release": {"decision": "KEEP", "basis": "Simpler observed policy with the same outputs as dependency closure."},
+    "dependency_closure": {"decision": "EXPERIMENTAL_ONLY", "basis": "24 deterministic replays, zero new API calls, zero output changes and zero predicted mandatory edges on E2."}
+  },
+  "evidence": {
+    "historical_reconciliation": "historical/reconciliation.json",
+    "external_human_relation_labels": "runs/KOA-T21-transport-v2/external_results.json",
+    "historical_koa_blinded_ai_assisted": "runs/KOA-T21-transport-v2/koa_results.json",
+    "engineering_contracts": "runs/KOA-T21-v1/engineering.json",
+    "transport_lock": "runs/KOA-T21-transport-v2/protocol.transport.lock.json",
+    "offline_reproduction": "reproduction_checks.json",
+    "recorded_expenditure": "cost_latency_ledger.json",
+    "decision_summary": "research_decision.md"
+  },
+  "terminal_outcomes": {
+    "external": {"scheduled_pairs": 120, "recorded_pairs": 120, "valid_pairs_by_arm": {"V0": 119, "V1": 119, "V2": 119}},
+    "koa": {"scheduled_intents": 24, "recorded_intents": 24, "planned_live_logical_cells": 72, "dependency_replays": 24, "usable_judge_packets": 22, "recorded_judge_packets": 23},
+    "open_execution_blockers": [],
+    "semantic_uncertainty": [
+      "SC014 E0 correctness is disputed.",
+      "Q23/SC030 is unresolved across all arms after an incomplete blinded judge response. Its historical rubric also differs from the locked reference text.",
+      "Historical Task 20 D015 remains unresolved outside this cohort."
+    ]
+  }
+}

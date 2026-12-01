@@ -1,0 +1,13 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools" / "figures"))
+sys.path.insert(0, str(ROOT / "tools" / "demo"))
+
+
+@pytest.fixture
+def repo_root() -> Path:
+    return ROOT
