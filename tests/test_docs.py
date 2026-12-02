@@ -61,7 +61,8 @@ def test_numbers_match_data(repo_root):
 
 
 def test_demo_first(repo_root):
-    links = LINK.findall((repo_root / "README.md").read_text(encoding="utf-8"))
-    images = [destination for image, destination in links if image]
-    assert images and images[0] == "assets/demo/ev-arag-walkthrough.gif"
-    assert ("", "assets/demo/ev-arag-walkthrough.mp4") in links
+    readme = (repo_root / "README.md").read_text(encoding="utf-8")
+    intro = readme.split("\n## ", 1)[0]
+    cover = re.search(r"\[!\[[^\]]+\]\(([^)]+)\)\]\(([^)]+)\)", intro)
+    assert cover and cover.groups() == ("assets/demo/ev-arag-flight.jpg", "assets/demo/ev-arag-flight.mp4")
+    assert ("", "assets/demo/ev-arag-walkthrough.mp4") in LINK.findall(intro)

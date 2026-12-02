@@ -2,9 +2,9 @@
 
 An evidence-verified agentic RAG prototype that checks guideline evidence before drafting and verifies claims and citations before release.
 
-![EV-ARAG replays Q01 in an evidence workspace, from a partial PRE verdict through corrective retrieval to the answer with three citations](assets/demo/ev-arag-walkthrough.gif)
+[![Watch Q01 split into two obligations and follow the first-line imaging question through corrective retrieval](assets/demo/ev-arag-flight.jpg)](assets/demo/ev-arag-flight.mp4)
 
-[Watch the 32-second video (MP4)](assets/demo/ev-arag-walkthrough.mp4) · [Animated flow diagram](assets/demo/ev-arag-flow.svg) · [Read the Q01 walkthrough](docs/method.md)
+[Watch Q01 from question to verified answer (1 min 39 s, MP4)](assets/demo/ev-arag-flight.mp4) · [Vietnamese subtitles (SRT)](assets/demo/ev-arag-flight.vi.srt) · [Evidence workspace replay (MP4)](assets/demo/ev-arag-walkthrough.mp4) · [Animated flow diagram](assets/demo/ev-arag-flow.svg) · [Read the Q01 walkthrough](docs/method.md)
 
 ## What it does
 

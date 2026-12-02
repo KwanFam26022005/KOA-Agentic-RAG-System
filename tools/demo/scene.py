@@ -74,3 +74,26 @@ STEPS = [
          f"U1 released · FULL · {len(RELEASE_CITATIONS)} citations\n{RELEASE_ANSWER}\n"
          + "   |   ".join(f"{source} · {ref}" for source, ref in RELEASE_CITATIONS), "release", 11.75, 2.25),
 ]
+
+# Evidence for the Manim explainer. Excerpts are verbatim from evidence_units.jsonl
+# in the KOA guideline corpus; line breaks are for layout only.
+EVIDENCE = {
+    "794b": ("ACSQHC", "2024 · p.22", "…(MRI), computerised tomography (CT) and\nultrasound are not appropriate investigations\nto diagnose knee osteoarthritis."),
+    "0c21": ("ACSQHC", "2024 · p.22", "Imaging is not routinely used to diagnose knee\nosteoarthritis… When clinically warranted,\nX-ray is the first-line imaging."),
+    "becf": ("VA/DoD", "2026 · p.23", "For the diagnosis of osteoarthritis of the hip\nand knee, we suggest against magnetic resonance\nimaging, computed tomography, and ultrasound."),
+    "c4f5": ("ACSQHC", "2024 · p.26", "Information about knee osteoarthritis and\ntreatment options is discussed with the patient."),
+    "365e": ("ACSQHC", "2024 · p.17", "…A diagnosis of knee osteoarthritis can be\nconfidently made based on this assessment."),
+    "070a": ("NICE", "2022 · p.6", "1.1.1 Diagnose osteoarthritis clinically\nwithout imaging in people who:\n• are 45 or over and …"),
+    "6163": ("NICE", "2022 · p.6", "Diagnose osteoarthritis clinically without\nimaging in people who: are 45 or over and\nhave activity-related joint pain and …"),
+    "6901": ("NICE", "2022 · p.15", "1.5.4 Do not routinely use imaging for follow-up\nor to guide non-surgical management of\nosteoarthritis."),
+    "6f8f": ("NICE", "2022 · p.15", None),
+    "ed84": ("ACSQHC", "2024", None),
+    "b21b": ("ACSQHC", "2024 · p.17", None),
+}
+# The replay gives source counts. The packing order identifies the three retained
+# IDs by inference. Seats illustrate capacity, not the archived retrieval order.
+INITIAL_BUNDLE = (("ACSQHC", "794b"), ("ACSQHC", "0c21"), ("ACSQHC", None), ("ACSQHC", None),
+                  ("NICE", None), ("NICE", None), ("NICE", None), ("VA/DoD", "becf"))
+PINNED = ("794b", "0c21", "becf")
+CORRECTIVE_RANKED = ("c4f5", "365e", "070a", "6163", "6901", "6f8f", "ed84", "b21b")
+EVIDENCE_SLOTS = 8

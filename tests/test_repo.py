@@ -1,5 +1,6 @@
 import json
 import os
+from pathlib import Path
 import re
 import subprocess
 import sys
@@ -10,9 +11,15 @@ SKIP = {".git", ".superpowers", ".pytest_cache", "__pycache__"}
 
 
 def files(root):
-    for p in root.rglob("*"):
-        if p.is_file() and not SKIP.intersection(p.relative_to(root).parts):
-            yield p
+    for directory, children, filenames in os.walk(root):
+        folder = Path(directory)
+        excluded = SKIP
+        if folder == root:
+            # Local Manim installation and render cache; shipped videos live in assets/demo.
+            excluded = SKIP | {".venv-demo", "media"}
+        children[:] = [child for child in children if child not in excluded]
+        for filename in filenames:
+            yield folder / filename
 
 
 def test_verify_results_passes_from_repo_root(repo_root):

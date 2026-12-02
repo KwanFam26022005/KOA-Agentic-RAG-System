@@ -1,0 +1,93 @@
+1
+00:00:00,000 --> 00:00:06,208
+Trong chẩn đoán thoái hóa khớp gối, kỹ thuật chụp nào không phù hợp?
+Khi cần chụp, nên chọn kỹ thuật nào đầu tiên?
+
+2
+00:00:06,208 --> 00:00:10,500
+Hydrogen tách câu hỏi thành hai yêu cầu.
+O1 hỏi về kỹ thuật không phù hợp, O2 hỏi về lựa chọn đầu tay.
+
+3
+00:00:10,500 --> 00:00:12,750
+Khi lập kế hoạch, hệ thống đã chuẩn bị một truy vấn riêng cho O2.
+
+4
+00:00:12,750 --> 00:00:17,500
+MiniLM xếp hạng các đoạn hướng dẫn bằng một truy vấn chung.
+
+5
+00:00:17,500 --> 00:00:23,333
+Gói đầu tiên có tám đoạn bằng chứng
+từ ACSQHC, NICE và VA/DoD.
+
+6
+00:00:23,333 --> 00:00:27,958
+Trước khi viết, Decision-1 kiểm tra từng yêu cầu.
+Bằng chứng hiện có đã đủ chưa?
+
+7
+00:00:27,958 --> 00:00:33,875
+O1 đã đủ bằng chứng. O2 mới được hỗ trợ một phần.
+
+8
+00:00:33,875 --> 00:00:37,667
+Khoảng trống ở O2 kích hoạt truy vấn bổ sung đã chuẩn bị.
+
+9
+00:00:37,667 --> 00:00:41,417
+Lượt tìm bổ sung trả về tám ứng viên mới.
+
+10
+00:00:41,417 --> 00:00:48,875
+Ba đoạn cũ được giữ lại. Gói tám chỗ chỉ nhận thêm năm ứng viên.
+Ba mã được giữ lại được suy ra từ thứ tự đóng gói.
+
+11
+00:00:48,875 --> 00:00:51,792
+Hệ thống kiểm tra lại với gói bằng chứng mới.
+
+12
+00:00:51,792 --> 00:00:55,000
+Lần này cả O1 và O2 đều đủ bằng chứng.
+PRE xác định những mã nguồn được phép trích dẫn.
+
+13
+00:00:55,000 --> 00:01:00,208
+Hydrogen viết câu trả lời từ gói cuối, sử dụng các mã trích dẫn được phép.
+
+14
+00:01:00,208 --> 00:01:05,875
+Hai vế trả lời nằm trong cùng một đoạn.
+Hệ thống giữ nguyên đoạn đó làm đơn vị kiểm chứng U1.
+
+15
+00:01:05,875 --> 00:01:10,292
+Decision-1 thực hiện tám phép kiểm tra trên U1.
+
+16
+00:01:10,292 --> 00:01:15,875
+Để tìm bằng chứng trái chiều, hệ thống rà cả những đoạn U1 không trích dẫn.
+
+17
+00:01:15,875 --> 00:01:18,000
+U1 không có dấu hiệu cần Neon kiểm tra sâu.
+
+18
+00:01:18,000 --> 00:01:22,125
+U1 đạt các điều kiện phát hành và trả lời đủ cả hai yêu cầu.
+Hệ thống chọn FULL.
+
+19
+00:01:22,125 --> 00:01:27,042
+MRI, CT và siêu âm không phù hợp để chẩn đoán thoái hóa khớp gối.
+Khi có chỉ định chụp, X-quang là lựa chọn đầu tay.
+
+20
+00:01:27,042 --> 00:01:34,667
+Đường đi của Q01 hiện thành sơ đồ EV-ARAG.
+
+21
+00:01:34,667 --> 00:01:38,833
+Q01 đi qua một lượt truy xuất bổ sung.
+Nhánh kiểm tra sâu bằng Neon được bỏ qua.

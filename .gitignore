@@ -32,3 +32,7 @@ _build/
 *.npy
 *.safetensors
 *.pt
+
+# Local demo rendering environments and Manim caches
+.venv-*/
+media/
