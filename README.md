@@ -2,9 +2,9 @@
 
 An evidence-verified agentic RAG prototype that checks guideline evidence before drafting and verifies claims and citations before release.
 
-[![Watch Q01 split into two obligations and follow the first-line imaging question through corrective retrieval](assets/demo/ev-arag-flight.jpg)](assets/demo/ev-arag-flight.mp4)
+[![Animated preview of Q01 splitting into two obligations](assets/demo/ev-arag-flight-preview.webp)](https://cdn.jsdelivr.net/gh/KwanFam26022005/KOA-Agentic-RAG-System@main/assets/demo/ev-arag-flight.mp4)
 
-[Watch Q01 from question to verified answer (1 min 39 s, MP4)](assets/demo/ev-arag-flight.mp4) · [Vietnamese subtitles (SRT)](assets/demo/ev-arag-flight.vi.srt) · [Evidence workspace replay (MP4)](assets/demo/ev-arag-walkthrough.mp4) · [Animated flow diagram](assets/demo/ev-arag-flow.svg) · [Read the Q01 walkthrough](docs/method.md)
+[Play the full Q01 video (1 min 39 s)](https://cdn.jsdelivr.net/gh/KwanFam26022005/KOA-Agentic-RAG-System@main/assets/demo/ev-arag-flight.mp4) · [Download the MP4](https://raw.githubusercontent.com/KwanFam26022005/KOA-Agentic-RAG-System/main/assets/demo/ev-arag-flight.mp4) · [Vietnamese subtitles (SRT)](assets/demo/ev-arag-flight.vi.srt) · [Evidence workspace replay (MP4)](assets/demo/ev-arag-walkthrough.mp4) · [Animated flow diagram](assets/demo/ev-arag-flow.svg) · [Read the Q01 walkthrough](docs/method.md)
 
 ## What it does
 

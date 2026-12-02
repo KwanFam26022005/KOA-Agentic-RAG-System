@@ -215,7 +215,7 @@ Một khung bao lấy cả hai vế và đóng dấu **U1**. Đây là điểm n
 
 ## 5. Bản dựng
 
-Các mốc ở mục 3 là thời gian dự kiến của kịch bản. Video có chữ tiếng Anh trên hình và phụ đề tiếng Việt tùy chọn. [Xem video Q01](../assets/demo/ev-arag-flight.mp4) · [Phụ đề tiếng Việt](../assets/demo/ev-arag-flight.vi.srt)
+Các mốc ở mục 3 là thời gian dự kiến của kịch bản. Video có chữ tiếng Anh trên hình và phụ đề tiếng Việt tùy chọn. [Xem video Q01](https://cdn.jsdelivr.net/gh/KwanFam26022005/KOA-Agentic-RAG-System@main/assets/demo/ev-arag-flight.mp4) · [Phụ đề tiếng Việt](../assets/demo/ev-arag-flight.vi.srt)
 
 Mười phân cảnh dùng chung một camera trong Manim Community 0.19.0. Dữ liệu minh họa và các đoạn trích nằm trong [scene.py](../tools/demo/scene.py). Chuyển động, khung hình và chú thích nằm trong [q01_explainer.py](../tools/demo/q01_explainer.py).
 

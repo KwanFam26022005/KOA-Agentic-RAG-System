@@ -64,5 +64,9 @@ def test_demo_first(repo_root):
     readme = (repo_root / "README.md").read_text(encoding="utf-8")
     intro = readme.split("\n## ", 1)[0]
     cover = re.search(r"\[!\[[^\]]+\]\(([^)]+)\)\]\(([^)]+)\)", intro)
-    assert cover and cover.groups() == ("assets/demo/ev-arag-flight.jpg", "assets/demo/ev-arag-flight.mp4")
+    assert cover and cover.groups() == (
+        "assets/demo/ev-arag-flight-preview.webp",
+        "https://cdn.jsdelivr.net/gh/KwanFam26022005/KOA-Agentic-RAG-System@main/assets/demo/ev-arag-flight.mp4",
+    )
+    assert (repo_root / cover[1]).is_file()
     assert ("", "assets/demo/ev-arag-walkthrough.mp4") in LINK.findall(intro)
