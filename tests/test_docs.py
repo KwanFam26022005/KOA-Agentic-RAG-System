@@ -66,7 +66,7 @@ def test_demo_first(repo_root):
     cover = re.search(r"\[!\[[^\]]+\]\(([^)]+)\)\]\(([^)]+)\)", intro)
     assert cover and cover.groups() == (
         "assets/demo/ev-arag-flight-preview.webp",
-        "https://cdn.jsdelivr.net/gh/KwanFam26022005/KOA-Agentic-RAG-System@main/assets/demo/ev-arag-flight.mp4",
+        "assets/demo/ev-arag-flight.mp4",
     )
     assert (repo_root / cover[1]).is_file()
     assert ("", "assets/demo/ev-arag-walkthrough.mp4") in LINK.findall(intro)
